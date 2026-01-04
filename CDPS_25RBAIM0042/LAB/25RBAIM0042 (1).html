@@ -1,0 +1,2894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jupyter Notebook — generated with runcell</title>
+    <meta name="description" content="Exported with runcell — convert .ipynb notebooks to HTML or PDF anytime at runcell.dev." />
+    <meta name="generator" content="runcell" />
+    <style>
+        :root {
+            --jp-code-font-family: 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+            --jp-content-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+            --jp-cell-prompt-width: 64px;
+            --jp-input-prompt-color: #307fc1;
+            --jp-output-prompt-color: #bf5b3d;
+            --jp-cell-input-bg: #f7f7f7;
+            --jp-layout-color0: #ffffff;
+            --jp-layout-color1: #f7f7f7;
+            --jp-border-color1: #e0e0e0;
+            --jp-content-font-color0: #000000;
+            --jp-content-font-color1: #333333;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--jp-content-font-family);
+            font-size: 14px;
+            line-height: 1.5;
+            color: var(--jp-content-font-color0);
+            background-color: var(--jp-layout-color0);
+            margin: 0;
+            padding: 0;
+        }
+
+        .notebook-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Cell structure */
+        .cell {
+            display: flex;
+            flex-direction: row;
+            margin-bottom: 12px;
+            position: relative;
+        }
+
+        .cell-prompt {
+            min-width: var(--jp-cell-prompt-width);
+            width: var(--jp-cell-prompt-width);
+            font-family: var(--jp-code-font-family);
+            font-size: 12px;
+            padding: 10px 8px 10px 0;
+            text-align: right;
+            flex-shrink: 0;
+            user-select: none;
+        }
+
+        .cell-content {
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+        }
+
+        /* Input prompt styling - Jupyter blue */
+        .input-prompt {
+            color: var(--jp-input-prompt-color);
+            font-weight: bold;
+        }
+
+        /* Output prompt styling - Jupyter red/orange */
+        .output-prompt {
+            color: var(--jp-output-prompt-color);
+            font-weight: bold;
+        }
+
+        /* Code cell input area */
+        .input-area {
+            background-color: var(--jp-cell-input-bg);
+            border: 1px solid var(--jp-border-color1);
+            border-radius: 2px;
+            padding: 8px 12px;
+            overflow-x: auto;
+        }
+
+        .input-area pre {
+            margin: 0;
+            font-family: var(--jp-code-font-family);
+            font-size: 13px;
+            line-height: 1.4;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        /* Output area */
+        .output-area {
+            margin-top: 0;
+        }
+
+        .output-wrapper {
+            display: flex;
+            flex-direction: row;
+            margin-top: 4px;
+        }
+
+        .output-content {
+            flex: 1;
+            min-width: 0;
+            padding: 8px 0;
+        }
+
+        .output-content pre {
+            margin: 0;
+            font-family: var(--jp-code-font-family);
+            font-size: 13px;
+            line-height: 1.4;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        /* Stream output (stdout/stderr) */
+        .output-stream {
+            font-family: var(--jp-code-font-family);
+            font-size: 13px;
+            line-height: 1.4;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .output-stderr {
+            background-color: #fdd;
+            padding: 8px 12px;
+            border-radius: 2px;
+        }
+
+        /* Execute result / display data */
+        .output-result {
+            padding: 4px 0;
+        }
+
+        .output-result pre {
+            margin: 0;
+            font-family: var(--jp-code-font-family);
+            font-size: 13px;
+        }
+
+        /* Image output */
+        .output-image {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* HTML output (DataFrames, etc.) */
+        .output-html {
+            overflow-x: auto;
+        }
+
+        .output-html table {
+            border-collapse: collapse;
+            font-size: 13px;
+            font-family: var(--jp-content-font-family);
+        }
+
+        .output-html table th,
+        .output-html table td {
+            border: 1px solid #ddd;
+            padding: 6px 10px;
+            text-align: left;
+        }
+
+        .output-html table th {
+            background-color: #f5f5f5;
+            font-weight: 600;
+        }
+
+        .output-html table tr:nth-child(even) {
+            background-color: #fafafa;
+        }
+
+        /* Error output */
+        .output-error {
+            background-color: #fff0f0;
+            padding: 8px 12px;
+            border-radius: 2px;
+            font-family: var(--jp-code-font-family);
+            font-size: 13px;
+            white-space: pre-wrap;
+        }
+
+        /* Markdown cell styling */
+        .markdown-cell {
+            padding: 10px 0;
+        }
+
+        .markdown-cell h1 {
+            font-size: 2em;
+            font-weight: 600;
+            margin: 0.67em 0;
+            padding-bottom: 0.3em;
+            border-bottom: 1px solid var(--jp-border-color1);
+        }
+
+        .markdown-cell h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            margin: 0.83em 0;
+            padding-bottom: 0.3em;
+            border-bottom: 1px solid var(--jp-border-color1);
+        }
+
+        .markdown-cell h3 {
+            font-size: 1.25em;
+            font-weight: 600;
+            margin: 1em 0;
+        }
+
+        .markdown-cell h4 {
+            font-size: 1em;
+            font-weight: 600;
+            margin: 1.33em 0;
+        }
+
+        .markdown-cell h5 {
+            font-size: 0.875em;
+            font-weight: 600;
+            margin: 1.67em 0;
+        }
+
+        .markdown-cell h6 {
+            font-size: 0.85em;
+            font-weight: 600;
+            margin: 2.33em 0;
+            color: #6a737d;
+        }
+
+        .markdown-cell p {
+            margin: 0 0 16px 0;
+            line-height: 1.6;
+        }
+
+        .markdown-cell code {
+            font-family: var(--jp-code-font-family);
+            font-size: 85%;
+            background-color: rgba(27, 31, 35, 0.05);
+            padding: 0.2em 0.4em;
+            border-radius: 3px;
+        }
+
+        .markdown-cell pre {
+            background-color: var(--jp-cell-input-bg);
+            border: 1px solid var(--jp-border-color1);
+            border-radius: 3px;
+            padding: 16px;
+            overflow-x: auto;
+            font-size: 85%;
+            line-height: 1.45;
+        }
+
+        .markdown-cell pre code {
+            background-color: transparent;
+            padding: 0;
+            border-radius: 0;
+            font-size: 100%;
+        }
+
+        .markdown-cell blockquote {
+            margin: 0 0 16px 0;
+            padding: 0 1em;
+            color: #6a737d;
+            border-left: 4px solid #dfe2e5;
+        }
+
+        .markdown-cell ul,
+        .markdown-cell ol {
+            margin: 0 0 16px 0;
+            padding-left: 2em;
+        }
+
+        .markdown-cell li {
+            margin: 0.25em 0;
+        }
+
+        .markdown-cell a {
+            color: #0366d6;
+            text-decoration: none;
+        }
+
+        .markdown-cell a:hover {
+            text-decoration: underline;
+        }
+
+        .markdown-cell hr {
+            border: 0;
+            border-top: 1px solid var(--jp-border-color1);
+            margin: 24px 0;
+        }
+
+        .markdown-cell img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .markdown-cell table {
+            border-collapse: collapse;
+            margin: 0 0 16px 0;
+        }
+
+        .markdown-cell table th,
+        .markdown-cell table td {
+            border: 1px solid #dfe2e5;
+            padding: 6px 13px;
+        }
+
+        .markdown-cell table th {
+            font-weight: 600;
+            background-color: #f6f8fa;
+        }
+
+        .markdown-cell table tr:nth-child(2n) {
+            background-color: #f6f8fa;
+        }
+
+        /* Raw cell styling */
+        .raw-cell {
+            background-color: var(--jp-layout-color1);
+            border: 1px solid var(--jp-border-color1);
+            border-radius: 2px;
+            padding: 8px 12px;
+            font-family: var(--jp-code-font-family);
+            font-size: 13px;
+            white-space: pre-wrap;
+        }
+
+        /* Empty prompt placeholder */
+        .prompt-empty {
+            color: transparent;
+        }
+
+        .export-footer {
+            margin-top: 32px;
+            padding-top: 16px;
+            border-top: 1px solid var(--jp-border-color1);
+            color: #555;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .export-footer a {
+            color: #0366d6;
+            text-decoration: none;
+        }
+
+        .export-footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="notebook-container">
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h1>LOGIC BUILDING PROGRAMS</h1></div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h1>Week - 1</h1></div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">1. Write a Python program to check whether a given number is even or odd.</div>
+            </div>
+        </div>
+        <div class="cell cell-raw">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="raw-cell">1. Start
+2. Input a number n
+3. Compute the remainder when n is divided by 2 → r = n % 2
+4. If r == 0
+     → Print "Even number"
+
+    Else
+
+     → Print "Odd number"
+5. End</div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [1]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre># Program to check if a number is even or odd
+
+num = int(input("Enter a number: "))
+
+if num % 2 == 0:
+    print(num, "is even.")
+else:
+    print(num, "is odd.")
+</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Enter a number:  9
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">9 is odd.
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">2. Write a Python program to check whether a number is positive, negative, or zero</div>
+            </div>
+        </div>
+        <div class="cell cell-raw">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="raw-cell">1. Start
+
+2. Input a number n
+
+3. If n &gt; 0
+  → Print "Positive number"
+
+4. Else if n &lt; 0
+  → Print "Negative number"
+
+5. Else
+  → Print "Zero"
+
+6. End</div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [2]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre># Program to check if a number is positive, negative, or zero
+
+num = float(input("Enter a number: "))
+
+if num &gt; 0:
+    print("The number is positive.")
+elif num &lt; 0:
+    print("The number is negative.")
+else:
+    print("The number is zero.")
+</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Enter a number:  11
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">The number is positive.
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">3. Write a Python program to find the largest among three numbers.</div>
+            </div>
+        </div>
+        <div class="cell cell-raw">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="raw-cell">1. Start
+2. Input three numbers: a, b, and c
+3. If a ≥ b and a ≥ c
+
+ → Print a is the largest
+
+4. Else if b ≥ a and b ≥ c
+
+ → Print b is the largest
+
+5. Else
+  → Print c is the largest
+6. End</div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [3]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre># Program to find the largest of three numbers
+
+a = float(input("Enter first number: "))
+b = float(input("Enter second number: "))
+c = float(input("Enter third number: "))
+
+if a &gt;= b and a &gt;= c:
+    print(a, "is the largest number.")
+elif b &gt;= a and b &gt;= c:
+    print(b, "is the largest number.")
+else:
+    print(c, "is the largest number.")
+</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Enter first number:  9
+Enter second number:  6
+Enter third number:  5
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">9.0 is the largest number.
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">4. Write a Python program to check whether a given number is a prime number.</div>
+            </div>
+        </div>
+        <div class="cell cell-raw">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="raw-cell">1. Start
+2. Input a number n
+
+3. If n ≤ 1 → Not a prime, go to Step 8
+
+4. Set a variable flag = 0
+
+5. Loop i from 2 to √n
+
+     If n % i == 0
+      → Set flag = 1
+       → Break the loop
+
+6.  If flag == 0
+    → n is a prime number
+
+7. Else
+  → n is not a prime number
+
+8. Stop</div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [4]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>num = int(input("Enter a number: "))
+
+if num &lt;= 1:
+    print(num, "is not a prime number")
+else:
+    flag = False
+
+    for i in range(2, int(num ** 0.5) + 1):
+        if num % i == 0:
+            flag = True
+            break
+
+    if flag == False:
+        print(num, "is a prime number")
+    else:
+        print(num, "is not a prime number")
+</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Enter a number:  11
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">11 is a prime number
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h1>Week - 2</h1></div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">5. Write a Python program to find the factorial of a number.</div>
+            </div>
+        </div>
+        <div class="cell cell-raw">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="raw-cell">1. Start
+2. Input a number n
+
+3. If n &lt; 0
+    → Print "Factorial does not exist for negative numbers"
+     → Go to Step 8
+
+4. If n == 0
+   → Factorial = 1
+   → Print factorial
+    → Go to Step 8
+
+5. Set factorial = 1
+
+6. For i from 1 to n
+   → factorial = factorial * i
+
+7. Print factorial
+
+8. Stop</div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [5]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>num = int(input("Enter a number: "))
+
+factorial = 1
+
+if num &lt; 0:
+    print("Factorial does not exist for negative numbers")
+elif num == 0:
+    print("The factorial of 0 is 1")
+else:
+    for i in range(1, num + 1):
+        factorial *= i
+    print("The factorial of", num, "is", factorial)
+</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Enter a number:  11
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">The factorial of 11 is 39916800
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">6. Write a Python program to check whether a number is a palindrome.</div>
+            </div>
+        </div>
+        <div class="cell cell-raw">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="raw-cell">1. Start
+
+2. Input a number n
+
+3. Store the number in a temporary variable temp = n
+
+4. Initialize rev = 0
+
+5. Repeat while n &gt; 0
+   a. digit = n % 10
+   b. rev = rev * 10 + digit
+   c. n = n // 10
+
+6. If rev == temp
+    → The number is a palindrome
+    Else
+    → The number is not a palindrome
+
+7. Stop</div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [6]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>num = int(input("Enter a number: "))
+
+temp = num
+rev = 0
+
+while num &gt; 0:
+    digit = num % 10
+    rev = rev * 10 + digit
+    num = num // 10
+
+if temp == rev:
+    print(temp, "is a palindrome number")
+else:
+    print(temp, "is not a palindrome number")
+
+</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Enter a number:  11
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">11 is a palindrome number
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">7. Write a Python program to check whether a given string is a palindrome.</div>
+            </div>
+        </div>
+        <div class="cell cell-raw">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="raw-cell">1. Start
+
+2. Input a string s
+
+3. Convert the string to lowercase (optional but recommended)
+
+4. Reverse the string
+
+    rev = s[::-1]
+
+5. If s == rev
+   → The string is a palindrome
+   Else
+    → The string is not a palindrome
+
+6. Stop</div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [7]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>string = input("Enter a string: ")
+
+# Convert to lowercase to ignore case differences
+s = string.lower()
+
+# Reverse the string
+rev = s[::-1]
+
+if s == rev:
+    print(string, "is a palindrome string")
+else:
+    print(string, "is not a palindrome string")
+
+</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Enter a string:  11
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">11 is a palindrome string
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h1>Week - 3</h1></div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">8. Write a Python program to print the Fibonacci series up to N terms.</div>
+            </div>
+        </div>
+        <div class="cell cell-raw">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="raw-cell">1. Start
+
+2. Input the number of terms N
+
+3. If N is less than or equal to 0
+   → Print “Invalid Input”
+
+4. If N is 1
+→ Print first term: 0
+
+5. Otherwise:
+
+    Initialize:
+    a = 0 (first term)
+    b = 1 (second term)
+
+     Print a and b
+
+6. Use a loop from 3 to N:
+
+    Compute next term: c = a + b
+
+     Print c
+
+      Update values:
+       a = b
+       b = c
+
+7. End</div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [9]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre># Fibonacci series up to N terms
+
+N = int(input("Enter the number of terms: "))
+
+if N &lt;= 0:
+    print("Invalid input! Enter a positive number.")
+elif N == 1:
+    print("Fibonacci series:")
+    print(0)
+else:
+    print("Fibonacci series:")
+    a, b = 0, 1
+    print(a, b, end=" ")
+
+    for _ in range(3, N + 1):
+        c = a + b
+        print(c, end=" ")
+        a, b = b, c
+
+</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Enter the number of terms:  11
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Fibonacci series:
+0 1 1 2 3 5 8 13 21 34 55 </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">9. Write a Python program to find the sum of digits of a number.</div>
+            </div>
+        </div>
+        <div class="cell cell-raw">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="raw-cell">1. Start
+2. Input a number n
+
+3. Initialize sum = 0
+
+4. Repeat while n &gt; 0:
+
+    Extract last digit: digit = n % 10
+
+     Add digit to sum: sum = sum + digit
+
+     Remove last digit: n = n // 10
+
+5. After the loop ends, sum contains the total of all digits
+
+6. Print the sum
+
+7. End</div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [10]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre># Program to find the sum of digits of a number
+
+n = int(input("Enter a number: "))
+
+sum_of_digits = 0
+temp = n
+
+while temp &gt; 0:
+    digit = temp % 10
+    sum_of_digits += digit
+    temp //= 10
+
+print("Sum of digits:", sum_of_digits)
+</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Enter a number:  11
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Sum of digits: 2
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">10. Write a Python program to count vowels and consonants in a string.</div>
+            </div>
+        </div>
+        <div class="cell cell-raw">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="raw-cell">1. Start
+2. Input a string s
+
+3. Convert the string to lowercase (optional, for easy checking)
+
+4. Initialize:
+
+   vowels = 0
+
+   consonants = 0
+
+5. For each character ch in the string:
+
+    If ch is an alphabet:
+
+    If ch is in "aeiou" → increment vowels
+
+    Else → increment consonants
+
+6. Print vowel count and consonant count
+
+7. End</div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [12]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre># Program to count vowels and consonants in a string
+
+s = input("Enter a string: ")
+
+vowels = 0
+consonants = 0
+
+for ch in s.lower():
+    if ch.isalpha():  # Check if character is a letter
+        if ch in "aeiou":
+            vowels += 1
+        else:
+            consonants += 1
+
+print("Number of vowels:", vowels)
+print("Number of consonants:", consonants)
+</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Enter a string:  Jashu
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Number of vowels: 2
+Number of consonants: 3
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h1>Week - 4</h1></div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">11. Write a Python program to reverse a string without using built-in functions.</div>
+            </div>
+        </div>
+        <div class="cell cell-raw">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="raw-cell">1. Start
+
+2. Input a string s
+
+3. Initialize an empty string rev = ""
+
+4. Find the length of the string using a loop (optional)
+   (or directly use len(s) since it’s not a reversing function)
+
+5. Loop from the last index to the first index:
+
+   For i from len(s) - 1 down to 0:
+
+   Append s[i] to rev
+
+6. After the loop, rev contains the reversed string
+
+7. Print the reversed string
+
+8. End</div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [14]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre># Program to reverse a string without using built-in reverse functions
+
+s = input("Enter a string: ")
+
+rev = ""
+
+# Loop from last character to first
+for i in range(len(s) - 1, -1, -1):
+    rev += s[i]
+
+print("Reversed string:", rev)
+</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Enter a string:  Jashu
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Reversed string: uhsaJ
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">12. Write a Python program to count the occurrence of each character in a string. and algorithum</div>
+            </div>
+        </div>
+        <div class="cell cell-raw">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="raw-cell">1. Start
+
+2. Input a string s
+
+3. Initialize an empty dictionary count = {}
+
+4. For each character ch in the string:
+
+    If ch already exists in the dictionary
+     → increment count[ch] by 1
+
+     Else
+       → set count[ch] = 1
+
+5. After processing all characters, the dictionary contains character counts
+
+6. Print each character and its count
+
+7. End</div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [9]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre># Program to count occurrence of each character in a string
+
+s = input("Enter a string: ")
+
+count = {}
+
+for ch in s:
+    if ch in count:
+        count[ch] += 1
+    else:
+        count[ch] = 1
+
+# Display result
+for ch in count:
+    print(ch, ":", count[ch])
+</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Enter a string:  7
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">7 : 1
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">13. Write a Python program to create a simple calculator using conditional statements.</div>
+            </div>
+        </div>
+        <div class="cell cell-raw">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="raw-cell">1. Start
+2. Input two numbers: num1 and num2
+
+3. Input an operator (+, -, *, /)
+
+4. Use conditional statements:
+
+    If operator is "+" → compute num1 + num2
+
+    If operator is "-" → compute num1 - num2
+
+     If operator is "*" → compute num1 * num2
+
+     If operator is "/"
+
+    If num2 != 0 → compute num1 / num2
+
+     Else → print “Division by zero not allowed”
+
+  Else → print “Invalid operator”
+
+5. Print the result
+
+6. End</div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [1]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre># Simple Calculator using conditional statements
+
+print("===== Simple Calculator =====")
+print("Select an operation:")
+print("1. Addition (+)")
+print("2. Subtraction (-)")
+print("3. Multiplication (*)")
+print("4. Division (/)")
+
+# Taking user input
+choice = input("Enter your choice (1/2/3/4): ")
+
+# Taking numbers as input
+num1 = float(input("Enter first number: "))
+num2 = float(input("Enter second number: "))
+
+# Conditional statements to perform operations
+if choice == '1':
+    print("Result:", num1 + num2)
+
+elif choice == '2':
+    print("Result:", num1 - num2)
+
+elif choice == '3':
+    print("Result:", num1 * num2)
+
+elif choice == '4':
+    if num2 != 0:
+        print("Result:", num1 / num2)
+    else:
+        print("Error! Division by zero is not allowed.")
+
+else:
+    print("Invalid choice! Please select 1, 2, 3, or 4.")
+</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">===== Simple Calculator =====
+Select an operation:
+1. Addition (+)
+2. Subtraction (-)
+3. Multiplication (*)
+4. Division (/)
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Enter your choice (1/2/3/4):  1
+Enter first number:  11
+Enter second number:  11
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Result: 22.0
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h1>Week - 5</h1></div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">14. Write a Python program to implement a menu-driven calculator using a loop (repeat until the user exits).</div>
+            </div>
+        </div>
+        <div class="cell cell-raw">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="raw-cell">1. Start
+2. Repeat the following steps until the user chooses to exit:
+
+     1.Display the menu:
+
+         1.Addition
+
+        2.Subtraction
+
+         3.Multiplication
+
+          4.Division
+
+         5.Exit
+
+2. Ask the user to enter a choice
+
+3. If choice is 5 → Exit the loop
+
+4. Else:
+
+     Input two numbers: num1, num2
+
+      If choice is:
+
+         1 → result = num1 + num2
+
+          2 → result = num1 - num2
+
+          3 → result = num1 * num2
+
+           4 →
+
+              If num2 != 0 → result = num1 / num2
+
+              Else → print “Cannot divide by zero”
+
+        Print the result
+
+3. End</div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [ ]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre># Menu-driven calculator using loop
+
+while True:
+    print("\n--- Calculator Menu ---")
+    print("1. Addition")
+    print("2. Subtraction")
+    print("3. Multiplication")
+    print("4. Division")
+    print("5. Exit")
+
+    choice = int(input("Enter your choice: "))
+
+    if choice == 5:
+        print("Exiting the program... Goodbye!")
+        break
+
+    num1 = float(input("Enter first number: "))
+    num2 = float(input("Enter second number: "))
+
+    if choice == 1:
+        print("Result:", num1 + num2)
+
+    elif choice == 2:
+        print("Result:", num1 - num2)
+
+    elif choice == 3:
+        print("Result:", num1 * num2)
+
+    elif choice == 4:
+        if num2 != 0:
+            print("Result:", num1 / num2)
+        else:
+            print("Error! Cannot divide by zero.")
+
+    else:
+        print("Invalid choice! Please select from 1–5.")
+</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">
+--- Calculator Menu ---
+1. Addition
+2. Subtraction
+3. Multiplication
+4. Division
+5. Exit
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Enter your choice:  1
+Enter first number:  2
+Enter second number:  2
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Result: 4.0
+
+--- Calculator Menu ---
+1. Addition
+2. Subtraction
+3. Multiplication
+4. Division
+5. Exit
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">15. Write a Python program to generate a multiplication table for a given number (loop until the user stops).</div>
+            </div>
+        </div>
+        <div class="cell cell-raw">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="raw-cell">1. Start
+2. Repeat the following steps:
+   1. Repeat the following steps:
+   2. For i from 1 to 10:
+        Compute n * i
+         Print the result
+    3. Ask the user: “Do you want to continue? (yes/no)”
+    4. If the user enters no → Exit the loop
+3. End
+</div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [15]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre># Program to generate multiplication table until user stops
+
+while True:
+    n = int(input("Enter a number to print its multiplication table: "))
+
+    print(f"\nMultiplication Table of {n}:")
+    for i in range(1, 11):
+        print(f"{n} x {i} = {n * i}")
+
+    choice = input("\nDo you want to continue? (yes/no): ").lower()
+
+    if choice == "no":
+        print("Program ended. Goodbye!")
+        break
+
+</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Enter a number to print its multiplication table:  11
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">
+Multiplication Table of 11:
+11 x 1 = 11
+11 x 2 = 22
+11 x 3 = 33
+11 x 4 = 44
+11 x 5 = 55
+11 x 6 = 66
+11 x 7 = 77
+11 x 8 = 88
+11 x 9 = 99
+11 x 10 = 110
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">
+Do you want to continue? (yes/no):  no
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Program ended. Goodbye!
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">16. Write a Python program to print different patterns using loop concepts (e.g., star patterns, number patterns).</div>
+            </div>
+        </div>
+        <div class="cell cell-raw">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="raw-cell">1. Start
+2. Input the number of rows n
+3. For each row i from 1 to n:
+   For each column j based on the required pattern:
+   Print star/number/space as required
+    Move to next line after each row
+4. End
+</div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [2]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>n = int(input("Enter number of rows: "))
+
+for i in range(1, n + 1):
+    print("*" * i)
+</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Enter number of rows:  6
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">*
+**
+***
+****
+*****
+******
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h1>Pattern 1: Left-Aligned Star Triangle</h1></div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">Example Output (n = 5)</div>
+            </div>
+        </div>
+        <div class="cell cell-raw">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="raw-cell">1. Input n
+2. Loop i from 1 to n
+3. For each row, print i stars
+4. Move to next line</div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [2]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>n = int(input("Enter number of rows: "))
+
+for i in range(1, n + 1):
+    print("*" * i)
+</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Enter number of rows:  5
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">*
+**
+***
+****
+*****
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h1>Pattern 2: Inverted Star Triangle</h1></div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">Example Output (n = 5)</div>
+            </div>
+        </div>
+        <div class="cell cell-raw">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="raw-cell">1. Input n
+
+2. Loop i from n down to 1
+
+3. Print i stars on each row
+
+4. Move to next line</div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [3]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>n = int(input("Enter number of rows: "))
+
+for i in range(n, 0, -1):
+    print("*" * i)
+
+</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Enter number of rows:  5
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">*****
+****
+***
+**
+*
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h1>Pattern 3: Number Triangle</h1></div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">Example Output (n = 5)</div>
+            </div>
+        </div>
+        <div class="cell cell-raw">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="raw-cell">1. Input n
+
+2. Loop i from 1 to n
+
+3. For each row, print numbers from 1 to i
+
+4. Move to next line</div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [4]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>n = int(input("Enter number of rows: "))
+
+for i in range(1, n + 1):
+    for j in range(1, i + 1):
+        print(j, end="")
+    print()
+</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Enter number of rows:  5
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">1
+12
+123
+1234
+12345
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h1>Pattern 4: Pyramid Star Pattern</h1></div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">Example Output (n = 5)</div>
+            </div>
+        </div>
+        <div class="cell cell-raw">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="raw-cell">1. Input n
+
+2. Loop i from 1 to n
+
+3. Print (n - i) spaces
+
+4. Print (2*i - 1) stars
+
+5. Move to next line</div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [5]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>n = int(input("Enter number of rows: "))
+
+for i in range(1, n + 1):
+    print(" " * (n - i) + "*" * (2*i - 1))
+</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Enter number of rows:  5
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">    *
+   ***
+  *****
+ *******
+*********
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h1>FUNCTION-BASED QUESTIONS</h1></div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h1>Week - 6</h1></div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">17. Write a Python function that takes a user’s name and prints a greeting message.</div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">1. Start<br><br>2. Define a function greet(name)<br><br>3. Inside the function:<br><br>    Print a message: "Hello, <name>! Welcome!"<br><br>4. Ask the user to input their name<br><br>5. Call the function and pass the user’s name as an argument<br><br>6. End</div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [16]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre># Function to greet the user
+
+def greet(name):
+    print("Hello,", name + "! Welcome!")
+
+user_name = input("Enter your name: ")
+greet(user_name)
+</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Enter your name:  Jaswanth
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Hello, Jaswanth! Welcome!
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">18. Write a Python function that accepts two numbers and returns their sum.</div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">1.Start<br><br>2. Define a function add(a, b)<br><br>3. Inside the function:<br><br>   Compute sum = a + b<br><br>   Return the sum<br><br>4. In the main program:<br><br>    Accept two numbers from the user<br><br>    Call the function with these numbers<br><br>    Print the returned value<br><br>5. End</div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [17]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre># Function to return the sum of two numbers
+
+def add(a, b):
+    return a + b
+
+num1 = float(input("Enter first number: "))
+num2 = float(input("Enter second number: "))
+
+result = add(num1, num2)
+print("The sum is:", result)
+</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Enter first number:  11
+Enter second number:  2
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">The sum is: 13.0
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h1>Week – 7</h1></div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">19. Write a Python recursive function to find the factorial of a number.</div>
+            </div>
+        </div>
+        <div class="cell cell-raw">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="raw-cell">1. Start
+
+2. Define a function factorial(n)
+
+3. Check if n is 0 or 1
+
+   If yes → return 1 (base case)
+
+4. Otherwise (recursive case):
+
+   Return n * factorial(n - 1)
+
+5. In the main program:
+
+   Input a number n
+
+   Call the function factorial(n)
+
+   Print the result
+
+6. End</div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [18]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre># Recursive function to find factorial of a number
+
+def factorial(n):
+    if n == 0 or n == 1:     # Base case
+        return 1
+    else:
+        return n * factorial(n - 1)   # Recursive call
+
+num = int(input("Enter a number: "))
+print("Factorial of", num, "is:", factorial(num))
+</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Enter a number:  11
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Factorial of 11 is: 39916800
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">20. Write a Python lambda function to check whether a number is even.</div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">1. Start<br><br>2.Define a lambda function:<br>   is_even = lambda n: n % 2 == 0<br><br>3. Input a number n from the user<br><br>4. Call the lambda function with the number<br><br>5. If it returns True → number is even<br>   If it returns False → number is odd<br><br>6. Print the result<br><br>7. End</div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [4]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre># Lambda function to check if a number is even
+
+is_even = lambda n: n % 2 == 0
+
+num = int(input("Enter a number: "))
+
+if is_even(num):
+    print(num, "is even.")
+else:
+    print(num, "is odd.")
+</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Enter a number:  4
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">4 is even.
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">21. Write a Python program to calculate factorial using recursion with input validation.</div>
+            </div>
+        </div>
+        <div class="cell cell-raw">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="raw-cell">1. Start
+
+2. Define a recursive function factorial(n)
+
+    If n == 0 or n == 1 → return 1
+
+    Otherwise → return n * factorial(n - 1)
+
+3. In the main program:
+
+  1. Ask the user to enter a number
+
+   2.Validate input:
+
+     If the number is negative → print “Factorial not 
+      possible for negative numbers”
+
+      If the number is not an integer → show an error
+
+3. If the number is valid:
+
+   Call the function factorial(n)
+
+   Print the result
+
+4. End</div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [19]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre># Recursive Factorial Program with Input Validation
+
+def factorial(n):
+    if n == 0 or n == 1:        # Base case
+        return 1
+    else:
+        return n * factorial(n - 1)   # Recursive case
+
+try:
+    num = int(input("Enter a number: "))
+
+    if num &lt; 0:
+        print("Error: Factorial is not defined for negative numbers.")
+    else:
+        print("Factorial of", num, "is:", factorial(num))
+
+except ValueError:
+    print("Invalid input! Please enter a valid integer.")
+</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Enter a number:  11
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Factorial of 11 is: 39916800
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h1>PROJECT / ADVANCED QUESTIONS</h1></div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h1>Week-8</h1></div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">22. Write a Python program to create a Library Book Management System using functions.</div>
+            </div>
+        </div>
+        <div class="cell cell-raw">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="raw-cell">1. Start
+
+2. Create an empty list called library to store book details
+
+3. Define a function add_book()
+
+     Input Book ID, Title, Author
+
+      Store details in a dictionary
+
+      Append dictionary to the library list
+
+4. Define a function display_books()
+
+      If the library is empty → print “No books available”
+
+      Else → display all book records
+
+5. Define a function search_book()
+
+      Input Book ID to search
+
+      Loop through the library list
+
+       If Book ID matches → display book details
+
+       If not found → print “Book not found”
+
+6. Define a function remove_book()
+
+     Input Book ID to remove
+
+     Loop through the library list
+
+     If Book ID matches → remove the book and print success message
+
+     Else → print “Book not found”
+
+7. Display a menu with options:
+
+   Add Book
+
+   Display All Books
+
+   Search Book
+
+   Remove Book
+
+   Exit
+
+8. Input user choice
+
+9. Call the corresponding function based on the user’s choice
+
+10. Repeat menu until the user chooses to exit
+
+11. Stop</div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [20]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre># Library Book Management System using Functions
+
+library = []  # List to store book records
+
+def add_book():
+    book_id = input("Enter Book ID: ")
+    title = input("Enter Book Title: ")
+    author = input("Enter Author Name: ")
+    library.append({"Book ID": book_id, "Title": title, "Author": author})
+    print("Book added successfully!\n")
+
+def display_books():
+    if not library:
+        print("No books available in the library.\n")
+        return
+    
+    print("\n--- Library Books ---")
+    for book in library:
+        print(f"Book ID: {book['Book ID']}, Title: {book['Title']}, Author: {book['Author']}")
+    print()
+
+def search_book():
+    book_id = input("Enter Book ID to search: ")
+    for book in library:
+        if book["Book ID"] == book_id:
+            print("Book Found:")
+            print(f"Book ID: {book['Book ID']}, Title: {book['Title']}, Author: {book['Author']}\n")
+            return
+    print("Book not found!\n")
+
+def remove_book():
+    book_id = input("Enter Book ID to remove: ")
+    for book in library:
+        if book["Book ID"] == book_id:
+            library.remove(book)
+            print("Book removed successfully!\n")
+            return
+    print("Book not found!\n")
+
+
+# Main Program
+while True:
+    print("===== Library Book Management System =====")
+    print("1. Add Book")
+    print("2. Display All Books")
+    print("3. Search Book")
+    print("4. Remove Book")
+    print("5. Exit")
+
+    choice = input("Enter your choice: ")
+
+    if choice == "1":
+        add_book()
+    elif choice == "2":
+        display_books()
+    elif choice == "3":
+        search_book()
+    elif choice == "4":
+        remove_book()
+    elif choice == "5":
+        print("Exiting the program... Goodbye!")
+        break
+    else:
+        print("Invalid choice! Please try again.\n")
+        
+</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">===== Library Book Management System =====
+1. Add Book
+2. Display All Books
+3. Search Book
+4. Remove Book
+5. Exit
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Enter your choice:  1
+Enter Book ID:  25RBAIM0011
+Enter Book Title:  AG SULTHAN
+Enter Author Name:  Jashu
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Book added successfully!
+
+===== Library Book Management System =====
+1. Add Book
+2. Display All Books
+3. Search Book
+4. Remove Book
+5. Exit
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Enter your choice:  5
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Exiting the program... Goodbye!
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">23. Write a Python project to build a Calculator using modular programming (separate module for operations).</div>
+            </div>
+        </div>
+        <div class="cell cell-raw">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="raw-cell">1. Start
+
+2. Create a separate file operations.py
+
+3. Inside operations.py, define functions:
+
+   add(a, b) → return a + b
+
+   subtract(a, b) → return a – b
+
+   multiply(a, b) → return a × b
+
+   divide(a, b)
+
+     If b = 0 → return error
+
+      Else → return a ÷ b
+
+4. Create main file calculator.py
+
+5. Import the operations module using import operations
+
+6. Display a menu with options:
+
+   1 → Addition
+
+   2 → Subtraction
+
+   3 → Multiplication
+
+   4 → Division
+
+   5 → Exit
+
+7. Take user input for choice
+
+8. If choice = 5 → Stop the program
+
+9. Else
+
+   Accept two numbers from the user
+
+   Call the respective function from operations module
+
+    Print the result
+
+10. Repeat steps 6–9 until the user chooses Exit
+
+11. Stop</div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [26]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre># operations.py
+
+def add(a, b):
+    return a + b
+
+def subtract(a, b):
+    return a - b
+
+def multiply(a, b):
+    return a * b
+
+def divide(a, b):
+    if b == 0:
+        return "Error: Division by zero!"
+    return a / b
+</pre></div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [ ]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre>import os
+import pytest 
+
+
+def calculator():
+    print("welcomne to mini calculator!\n")
+
+    while True:
+
+        print("\nchoose operation:")
+        print("1: Add")
+        print("2: Subtract")
+        print("3: Multiply")
+        print("4: Divide")
+        print("5: Exit")
+
+        choice = input("Enter choice (1/2/3/4/5): ")
+
+        if choice == "5":
+            print("Exiting calculator...\n")
+            break
+        try:
+            a = float(input("Enter first number:"))
+            b = float(input("Enter second number:"))
+        except valueError:
+            print("please enter vaild numbers!\n")
+            continue
+        if choice == "1":
+            print(f"Result: {add(a, b)}\n")
+        elif choice == "2":
+            print(f"Result: {subtract(a, b)}\n")   
+        elif choice == "3":
+            print(f"Result: {multiply(a, b)}\n")
+        elif choice == "4":
+            try:
+                print(f"Result: {divide(a, b)}\n")
+            except ValueError as e:
+                print(f"Error: {e}\n")
+                
+        else:
+            print("Invalid choice please try again.\n")
+
+
+def run_tests():  
+    print("Running automated tests...") 
+
+    # Absolute path to tests_operations.py
+    project_root = os.path.abspath(os.path.join(os.path.dirname(__file__),"..",".."))  
+    test_file_path = os.path.join(project_root,"tests", "test_operations.py") 
+
+    # Run pytest programmatically
+    result = pytest.main([test_file_path, "-q","--tb=short"]) 
+    if result == 0:
+       print("All tests passed! ✅")
+    else:
+       print("Some tests failed! ❌")
+
+
+if __name__ == "__main__":
+     calculator()
+     run_tests()</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">welcomne to mini calculator!
+
+
+choose operation:
+1: Add
+2: Subtract
+3: Multiply
+4: Divide
+5: Exit
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Enter choice (1/2/3/4/5):  1
+Enter first number: 88
+Enter second number: 11
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Result: 99.0
+
+
+choose operation:
+1: Add
+2: Subtract
+3: Multiply
+4: Divide
+5: Exit
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">26. Write a Python project for a User Registration System with input validation, testing, and debugging documentation</div>
+            </div>
+        </div>
+        <div class="cell cell-raw">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="raw-cell">1. Start
+
+2. Display a menu:
+
+    1. Register User
+
+     2. View Users
+
+      3. Exit
+
+3. Accept the user’s choice.
+
+4. If choice = 1 (Register User):
+
+    Ask for name.
+
+     Validate: must contain only alphabets and spaces.
+
+     Ask for email.
+
+     Validate: must contain "@", ".", and no spaces.
+
+      Ask for password.
+
+      Validate:
+
+           Minimum 6 characters
+
+            Must contain at least one digit
+
+            Must contain at least one uppercase letter
+
+      If all inputs valid → Save user details to list.
+
+       Else → Show error and retry.
+
+5. If choice = 2 (View Users):
+
+     Display all registered users.
+
+6. If choice = 3 (Exit):
+
+   Stop program.
+
+7. End.</div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [2]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre># -------------------------------
+# User Registration System Project
+# -------------------------------
+
+registered_users = []   # Stores all registered users
+
+
+# -------------------------------
+# Input Validation Functions
+# -------------------------------
+
+def validate_name(name):
+    return name.replace(" ", "").isalpha()
+
+
+def validate_email(email):
+    return "@" in email and "." in email and " " not in email
+
+
+def validate_password(password):
+    if len(password) &lt; 6:
+        return False
+    if not any(ch.isdigit() for ch in password):
+        return False
+    if not any(ch.isupper() for ch in password):
+        return False
+    return True
+
+
+# -------------------------------
+# Function to Register User
+# -------------------------------
+
+def register_user():
+    print("\n--- Register New User ---")
+
+    name = input("Enter your name: ")
+    if not validate_name(name):
+        print("❌ Invalid name! Only alphabets allowed.")
+        return
+
+    email = input("Enter your email: ")
+    if not validate_email(email):
+        print("❌ Invalid email format!")
+        return
+
+    password = input("Enter a password: ")
+    if not validate_password(password):
+        print("❌ Weak password! Must be 6+ chars, contain an uppercase letter and a digit.")
+        return
+
+    registered_users.append({
+        "name": name,
+        "email": email,
+        "password": password
+    })
+
+    print("✅ User registered successfully!")
+
+
+# -------------------------------
+# Function to View Registered Users
+# -------------------------------
+
+def view_users():
+    print("\n--- Registered Users ---")
+    if not registered_users:
+        print("No users registered yet.")
+        return
+
+    for i, user in enumerate(registered_users, 1):
+        print(f"{i}. {user['name']} - {user['email']}")
+
+
+# -------------------------------
+# Main Program Loop
+# -------------------------------
+
+def main():
+    while True:
+        print("\n===== USER REGISTRATION SYSTEM =====")
+        print("1. Register User")
+        print("2. View Registered Users")
+        print("3. Exit")
+
+        choice = input("Enter your choice: ")
+
+        if choice == "1":
+            register_user()
+
+        elif choice == "2":
+            view_users()
+
+        elif choice == "3":
+            print("Exiting program...")
+            break
+
+        else:
+            print("❌ Invalid option! Please choose 1, 2, or 3.")
+
+
+# Run the program
+main()
+</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">
+===== USER REGISTRATION SYSTEM =====
+1. Register User
+2. View Registered Users
+3. Exit
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Enter your choice:  1
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">
+--- Register New User ---
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Enter your name:  Naga Jaswanth
+Enter your email:  25rbaim0011@mnru.ac.in
+Enter a password:  Jashu@1117
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">✅ User registered successfully!
+
+===== USER REGISTRATION SYSTEM =====
+1. Register User
+2. View Registered Users
+3. Exit
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Enter your choice:  3
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Exiting program...
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell"><h1>Week - 13</h1></div>
+            </div>
+        </div>
+        <div class="cell cell-markdown">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="markdown-cell">27. Write a mini-project in Python incorporating various programming concepts (loops, functions, lists, modules, validation, testing).</div>
+            </div>
+        </div>
+        <div class="cell cell-raw">
+            <div class="cell-prompt prompt-empty">&nbsp;</div>
+            <div class="cell-content">
+                <div class="raw-cell">1. Start the program.
+
+2. Display menu options:
+
+    Add student
+
+    Add marks
+
+     Calculate average
+
+     Display all student details
+
+     Search student
+
+     Exit
+
+3. Ask user to enter a choice (validate input).
+
+4. Based on the choice, call the appropriate function from
+    grade_module.py.
+5. Repeat the menu using a loop until the user selects Exit.
+
+6. End program.</div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [1]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre># =============================
+# To-Do List Management System
+# =============================
+
+# List to store tasks (each task is a dictionary)
+tasks = []
+
+
+def add_task():
+    """Add a new task to the to-do list."""
+    task_name = input("Enter task name: ").strip()
+
+    if task_name == "":
+        print("Task name cannot be empty!")
+        return
+
+    task = {
+        "name": task_name,
+        "completed": False
+    }
+
+    tasks.append(task)
+    print("Task added successfully!")
+
+
+def view_tasks():
+    """Display all tasks in the list."""
+    if not tasks:
+        print("No tasks available.")
+        return
+
+    print("\n----- To-Do List -----")
+    for index, task in enumerate(tasks, start=1):
+        status = "✔ Completed" if task["completed"] else "✘ Not Completed"
+        print(f"{index}. {task['name']} - {status}")
+
+    print("----------------------")
+
+
+def mark_completed():
+    """Mark a task as completed."""
+    if not tasks:
+        print("No tasks to update!")
+        return
+
+    try:
+        task_no = int(input("Enter task number to mark completed: "))
+        if 1 &lt;= task_no &lt;= len(tasks):
+            tasks[task_no - 1]["completed"] = True
+            print("Task marked as completed!")
+        else:
+            print("Invalid task number!")
+    except ValueError:
+        print("Please enter a valid number!")
+
+
+def delete_task():
+    """Delete a task from the list."""
+    if not tasks:
+        print("No tasks to delete!")
+        return
+
+    try:
+        task_no = int(input("Enter task number to delete: "))
+        if 1 &lt;= task_no &lt;= len(tasks):
+            tasks.pop(task_no - 1)
+            print("Task deleted successfully!")
+        else:
+            print("Invalid task number!")
+    except ValueError:
+        print("Enter a valid number!")
+
+
+def show_menu():
+    """Display menu options."""
+    print("\n===== TO-DO LIST MENU =====")
+    print("1. Add Task")
+    print("2. View Tasks")
+    print("3. Mark Task Completed")
+    print("4. Delete Task")
+    print("5. Exit")
+    print("===========================")
+
+
+# -------- MAIN PROGRAM LOOP --------
+while True:
+    show_menu()
+
+    choice = input("Enter your choice (1-5): ").strip()
+
+    if choice == "1":
+        add_task()
+
+    elif choice == "2":
+        view_tasks()
+
+    elif choice == "3":
+        mark_completed()
+
+    elif choice == "4":
+        delete_task()
+
+    elif choice == "5":
+        print("Exiting program... Goodbye!")
+        break
+
+    else:
+        print("Invalid choice! Please enter a number between 1 and 5.")
+</pre></div>
+                <div class="output-area">
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">
+===== TO-DO LIST MENU =====
+1. Add Task
+2. View Tasks
+3. Mark Task Completed
+4. Delete Task
+5. Exit
+===========================
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Enter your choice (1-5):  1
+Enter task name:  TRUTH OR DARE
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Task added successfully!
+
+===== TO-DO LIST MENU =====
+1. Add Task
+2. View Tasks
+3. Mark Task Completed
+4. Delete Task
+5. Exit
+===========================
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Enter your choice (1-5):  5
+</div>
+                        </div>
+                    </div>
+                    <div class="output-wrapper">
+                        <div class="cell-prompt output-prompt"></div>
+                        <div class="output-content">
+                            <div class="output-stream">Exiting program... Goodbye!
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cell cell-code">
+            <div class="cell-prompt input-prompt">In [ ]:</div>
+            <div class="cell-content">
+                <div class="input-area"><pre></pre></div>
+            </div>
+        </div>
+    </div>
+    <footer class="export-footer">
+        Exported with <a href="https://www.runcell.dev/tool/ipynb-to-html">runcell</a> — convert notebooks to HTML or PDF anytime at runcell.dev.
+    </footer>
+</body>
+</html>
